@@ -1,3 +1,11 @@
+## [3.3.2](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.3.1...v3.3.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* aborted artifact upload treated as complete ([7fb3329](https://github.com/datalisk/pulumi-aws-toolbox/commit/7fb332902748221b10c7d171608f3b2855b63ddd))
+* artifact build skipped when another artifact already exists ([2d42109](https://github.com/datalisk/pulumi-aws-toolbox/commit/2d42109d7662d97415b608435131579457554723))
+
 ## [3.3.1](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.3.0...v3.3.1) (2026-12-07)
 
 
