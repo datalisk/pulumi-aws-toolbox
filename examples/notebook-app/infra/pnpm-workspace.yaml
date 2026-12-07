@@ -1,0 +1,3 @@
+allowBuilds:
+  '@pulumi/aws-native': true
+  protobufjs: true
