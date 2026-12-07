@@ -16,7 +16,7 @@ Install with
 
     pnpm add github:datalisk/pulumi-aws-toolbox#v3.x.x
 
-Get the latest version from the changelog.
+Get the latest version from the changelog. The package isn't published to npm; releases are Git tags with the compiled `dist/` committed.
 Import it into your code with
 
 ```typescript

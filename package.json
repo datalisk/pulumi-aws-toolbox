@@ -8,7 +8,7 @@
     "pulumi-aws-login": "bin/pulumi-aws-login.sh"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
     "test": "jest"
   },
   "dependencies": {
