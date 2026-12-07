@@ -1,52 +1,50 @@
 import * as aws from "@pulumi/aws";
 import * as pulumi from "@pulumi/pulumi";
 
-
+/**
+ * Creates an ACM certificate (ECDSA P-256) and validates it via DNS records in the given hosted zone.
+ *
+ * A wildcard domain and its base domain (`*.example.com` and `example.com`) share the same validation record.
+ * Listing both creates two record resources for the same DNS record; removing one of them later deletes the record.
+ */
 export function createCertificate(args: CreateCertificateArgs): aws.acm.CertificateValidation {
+    const sans = args.subjectAlternativeNames ?? [];
     const cert = new aws.acm.Certificate(args.name, {
         region: args.region,
         domainName: args.domain,
-        subjectAlternativeNames: args.subjectAlternativeNames,
+        subjectAlternativeNames: sans,
         validationMethod: "DNS",
         keyAlgorithm: "EC_prime256v1",
     });
 
-    const records: aws.route53.Record[] = [];
-
-    cert.domainValidationOptions.apply(domainValidationOptions => {
-        type DomainValidationRecord = {
-            name: string;
-            record: string;
-            type: string;
-        }
-
-        // deduplicate by domain name, as ACM sometimes returns multiple validation options for the same domain
-        const validationRecords: { key: string; value: DomainValidationRecord }[] = Object.entries(domainValidationOptions.reduce((__obj, dvo) => ({
-            ...__obj,
-            [dvo.domainName]: {
-                name: dvo.resourceRecordName,
-                record: dvo.resourceRecordValue,
-                type: dvo.resourceRecordType,
+    // The order of domainValidationOptions is not guaranteed, so each domain looks up its own option.
+    const records = [args.domain, ...sans].map((domain, i) => {
+        const option = pulumi.all([cert.domainValidationOptions, domain]).apply(([options, d]) => {
+            const match = options.find(o => o.domainName === d);
+            if (!match) {
+                throw new Error(`No DNS validation option for ${d}`);
             }
-        }), {}))
-            .map(([k, v]) => ({ key: k, value: v as DomainValidationRecord }));
+            return match;
+        });
 
-        for (const range of validationRecords) {
-            records.push(new aws.route53.Record(`${args.name}-${range.key}`, {
-                allowOverwrite: true,
-                name: range.value.name,
-                records: [range.value.record],
-                ttl: 60,
-                type: aws.route53.RecordType[range.value.type as aws.route53.RecordType],
-                zoneId: args.hostedZone.id,
-            }));
-        }
+        return new aws.route53.Record(`${args.name}-validation-${i}`, {
+            // ACM uses the same validation record for a domain across certificates of an account, so it may already exist.
+            allowOverwrite: true,
+            name: option.resourceRecordName,
+            records: [option.resourceRecordValue],
+            ttl: 60,
+            type: option.resourceRecordType,
+            zoneId: args.hostedZone.zoneId,
+        }, {
+            // up to 3.3.2 records were named after their domain
+            aliases: [{ name: pulumi.interpolate`${args.name}-${domain}` }],
+        });
     });
 
     return new aws.acm.CertificateValidation(args.name, {
         region: args.region,
         certificateArn: cert.arn,
-        validationRecordFqdns: records.map(r => (r.fqdn)),
+        validationRecordFqdns: records.map(r => r.fqdn),
     });
 }
 
@@ -54,6 +52,6 @@ export interface CreateCertificateArgs {
     name: string;
     domain: pulumi.Input<string>;
     hostedZone: aws.route53.Zone;
-    subjectAlternativeNames: pulumi.Input<string[]>;
+    subjectAlternativeNames?: pulumi.Input<string>[];
     region: string;
 }
