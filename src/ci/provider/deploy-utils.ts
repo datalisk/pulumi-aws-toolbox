@@ -14,14 +14,6 @@ export async function s3PutFolder(localDir: string, bucketName: string, bucketFo
   // not importing like this causes a weird pulumi serialization error
   const { readdir, readFile, stat } = require('fs/promises');
 
-  // Put zero-byte placeholder for the folder itself
-  await s3Client.send(new PutObjectCommand({
-    Bucket: bucketName,
-    Key: bucketFolder.endsWith('/') ? bucketFolder : `${bucketFolder}/`, // ensure trailing slash
-    Body: '',
-    ContentLength: 0,
-  }));
-
   async function uploadDirectory(dirPath: string) {
     const entries = await readdir(dirPath, { withFileTypes: true });
     for (const entry of entries) {
@@ -56,6 +48,14 @@ export async function s3PutFolder(localDir: string, bucketName: string, bucketFo
   }
 
   await uploadDirectory(localDir);
+
+  // Written last: isFolderPresent treats the placeholder as marker for a complete upload.
+  await s3Client.send(new PutObjectCommand({
+    Bucket: bucketName,
+    Key: bucketFolder.endsWith('/') ? bucketFolder : `${bucketFolder}/`, // ensure trailing slash
+    Body: '',
+    ContentLength: 0,
+  }));
 }
 
 /**
