@@ -1,7 +1,7 @@
 import * as pulumi from "@pulumi/pulumi";
 import { getVersion } from "../ci";
 import { BuildSpec } from "./BuildSpec";
-import { S3ArtifactProvider } from "./provider/S3ArtifactProvider";
+import { S3ArtifactProviderStub } from "./provider/S3ArtifactProviderStub";
 import { S3ArtifactStore } from "./S3ArtifactStore";
 import { S3Folder } from "./S3Folder";
 
@@ -47,7 +47,7 @@ class S3ArtifactBuild extends pulumi.dynamic.Resource {
         const outs = {
             ...args
         };
-        super(new S3ArtifactProvider, name, outs, opts);
+        super(new S3ArtifactProviderStub(), name, outs, opts);
     }
 }
 

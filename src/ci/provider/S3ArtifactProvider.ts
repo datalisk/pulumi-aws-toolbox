@@ -11,7 +11,7 @@ export class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Input
         return {};
     }
 
-    async diff(): Promise<pulumi.dynamic.DiffResult> {
+    async diff(_id: string, _olds: Outputs, _news: Inputs): Promise<pulumi.dynamic.DiffResult> {
         if (this.artifactExists) {
             // do nothing
             return {};
@@ -54,6 +54,8 @@ export class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Input
     }
 
 }
+
+export const s3ArtifactProvider = new S3ArtifactProvider();
 
 interface Inputs {
     bucketName: string;
