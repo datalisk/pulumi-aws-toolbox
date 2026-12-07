@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@datalisk/pulumi-aws-toolbox':
-        specifier: github:datalisk/pulumi-aws-toolbox#v3.1.0
-        version: https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/6ca0a3e8f4dbd182df968d5e171d6ae50315c768(typescript@5.6.3)
+        specifier: github:datalisk/pulumi-aws-toolbox#v3.3.2
+        version: https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/160c71fc4177e6bab8bfd5b755028ccc2aef839e(typescript@5.6.3)
       '@pulumi/aws':
         specifier: ^7.26.0
         version: 7.26.0(typescript@5.6.3)
@@ -186,9 +186,9 @@ packages:
     resolution: {integrity: sha512-iY8yvjE0y651BixKNPgmv1WrQc+GZ142sb0z4gYnChDDY2YqI4P/jsSopBWrKfAt7LOJAkOXt7rC/hms+WclQQ==}
     engines: {node: '>=18.0.0'}
 
-  '@datalisk/pulumi-aws-toolbox@https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/6ca0a3e8f4dbd182df968d5e171d6ae50315c768':
-    resolution: {tarball: https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/6ca0a3e8f4dbd182df968d5e171d6ae50315c768}
-    version: 3.1.0
+  '@datalisk/pulumi-aws-toolbox@https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/160c71fc4177e6bab8bfd5b755028ccc2aef839e':
+    resolution: {gitHosted: true, integrity: sha512-1MK5T99loXs6IjAh4Plc2RHUD6ZiO3lIn9Qn7A+5tJ71zjCqLjR3Z7Brocf1fowzTGRZ80m9yImwaSAQ3hlRpQ==, tarball: https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/160c71fc4177e6bab8bfd5b755028ccc2aef839e}
+    version: 3.3.2
     hasBin: true
 
   '@gar/promise-retry@1.0.3':
@@ -350,6 +350,7 @@ packages:
   '@opentelemetry/propagator-jaeger@1.30.1':
     resolution: {integrity: sha512-Pj/BfnYEKIOImirH76M4hDaBSx6HyZ2CXUqk+Kj02m6BB80c/yo4BdWkn/1gDFfU+YPY+bPR2U0DKBfdxCKwmg==}
     engines: {node: '>=14'}
+    deprecated: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -374,12 +375,14 @@ packages:
   '@opentelemetry/sdk-trace-base@1.30.1':
     resolution: {integrity: sha512-jVPgBbH1gCy2Lb7X0AVQ8XAfgg0pJ4nvl8/IiQA6nxOsPvS+0zMJaFSs2ltXe0J6C8dqjcnpyqINDJmU30+uOg==}
     engines: {node: '>=14'}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-node@1.30.1':
     resolution: {integrity: sha512-cBjYOINt1JxXdpw1e5MlHmFRc5fgj4GW/86vsKFxJCJ8AL4PdVtYH41gWwl4qd4uQjqEL1oJVrXkSy5cnduAnQ==}
     engines: {node: '>=14'}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -590,6 +593,9 @@ packages:
   '@smithy/smithy-client@4.12.13':
     resolution: {integrity: sha512-y/Pcj1V9+qG98gyu1gvftHB7rDpdh+7kIBIggs55yGm3JdtBV8GT8IFF3a1qxZ79QnaJHX9GXzvBG6tAd+czJA==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with
+        this version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/types@4.14.1':
     resolution: {integrity: sha512-59b5HtSVrVR/eYNei3BUj3DCPKD/G7EtDDe7OEJE7i7FtQFugYo6MxbotS8mVJkLNVf8gYaAlEBwwtJ9HzhWSg==}
@@ -1801,7 +1807,7 @@ snapshots:
 
   '@aws/lambda-invoke-store@0.2.4': {}
 
-  '@datalisk/pulumi-aws-toolbox@https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/6ca0a3e8f4dbd182df968d5e171d6ae50315c768(typescript@5.6.3)':
+  '@datalisk/pulumi-aws-toolbox@https://codeload.github.com/datalisk/pulumi-aws-toolbox/tar.gz/160c71fc4177e6bab8bfd5b755028ccc2aef839e(typescript@5.6.3)':
     dependencies:
       '@aws-sdk/client-s3': 3.1045.0
       '@pulumi/aws': 7.26.0(typescript@5.6.3)

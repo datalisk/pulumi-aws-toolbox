@@ -10,13 +10,19 @@ export const handler = async (event: any) => {
         const notebookId = event.requestContext.http.path.substring(13);
         const { content } = JSON.parse(event.body);
 
-        const command = new s3.PutObjectCommand({
-            Bucket: contentBucket,
-            Key: `content/${notebookId}.txt`,
-            Body: content,
-        });
-
-        await s3Client.send(command);
+        const key = `content/${notebookId}.txt`;
+        if (typeof content !== "string" || content.trim() === "") {
+            await s3Client.send(new s3.DeleteObjectCommand({
+                Bucket: contentBucket,
+                Key: key,
+            }));
+        } else {
+            await s3Client.send(new s3.PutObjectCommand({
+                Bucket: contentBucket,
+                Key: key,
+                Body: content,
+            }));
+        }
         return {
             statusCode: 200,
         };

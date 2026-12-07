@@ -74,8 +74,7 @@
 			<textarea
 				bind:value={content}
                 onchange={() => unsavedChanges = true}
-                onkeypress={() => unsavedChanges = true}
-				required
+                oninput={() => unsavedChanges = true}
 				class="h-96 w-full appearance-none rounded border border-solid border-blue-900 p-2 leading-tight shadow"
 				placeholder="Insert your content here"
 			></textarea>
