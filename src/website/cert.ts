@@ -8,6 +8,7 @@ export function createCertificate(args: CreateCertificateArgs): aws.acm.Certific
         domainName: args.domain,
         subjectAlternativeNames: args.subjectAlternativeNames,
         validationMethod: "DNS",
+        keyAlgorithm: "EC_prime256v1",
     });
 
     const records: aws.route53.Record[] = [];

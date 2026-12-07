@@ -85,7 +85,7 @@ export class Website extends pulumi.ComponentResource {
             },
             viewerCertificate: {
                 acmCertificateArn: certificate.certificateArn,
-                minimumProtocolVersion: "TLSv1.2_2021",
+                minimumProtocolVersion: "TLSv1.2_2025",
                 sslSupportMethod: "sni-only"
             },
             customErrorResponses: [
