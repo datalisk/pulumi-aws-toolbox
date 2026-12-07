@@ -1,3 +1,10 @@
+# [3.3.0](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.2.0...v3.3.0) (2026-12-07)
+
+
+### Features
+
+* updated cipher algorithms ([1e14700](https://github.com/datalisk/pulumi-aws-toolbox/commit/1e1470031cbbe31e75c0261a949f41e77192656a))
+
 # [3.2.0](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.1.1...v3.2.0) (2026-07-28)
 
 
