@@ -1,3 +1,11 @@
+## [3.3.1](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.3.0...v3.3.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* artifact builds failing on delete after toolbox reinstall ([70cc68e](https://github.com/datalisk/pulumi-aws-toolbox/commit/70cc68e5109579604830a147c3f212e88e533a0e))
+* example pnpm install ([1bd358d](https://github.com/datalisk/pulumi-aws-toolbox/commit/1bd358de161a045a272efab9909a09c1fb902ac0))
+
 # [3.3.0](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.2.0...v3.3.0) (2026-12-07)
 
 
