@@ -3,16 +3,12 @@ import { executeCommand } from './build-utils.js';
 import { isFolderPresent, s3PutFolder } from "./deploy-utils.js";
 
 export class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Inputs, Outputs> {
-    private artifactExists = false;
-
-    async check(_: Inputs, news: Inputs) {
-        this.artifactExists = await isFolderPresent(news.bucketName, news.bucketPath);
-        console.log(`${this.describe(news)}: ${this.artifactExists ? 'Already exists' : 'Does not exist'}`);
+    async check(_olds: Inputs, _news: Inputs) {
         return {};
     }
 
-    async diff(_id: string, _olds: Outputs, _news: Inputs): Promise<pulumi.dynamic.DiffResult> {
-        if (this.artifactExists) {
+    async diff(_id: string, _olds: Outputs, news: Inputs): Promise<pulumi.dynamic.DiffResult> {
+        if (await this.artifactExists(news)) {
             // do nothing
             return {};
         } else {
@@ -26,7 +22,7 @@ export class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Input
     async create(args: Inputs) {
         const id = `${args.bucketName}:${args.bucketPath}`;
 
-        if (!this.artifactExists) {
+        if (!await this.artifactExists(args)) {
             await this.buildAndDeploy(args);
         } else {
             // another dev stack may have already built/deployed it
@@ -35,6 +31,13 @@ export class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Input
 
         const outs: Outputs = {};
         return { id, outs };
+    }
+
+    // No instance state: Pulumi shares one provider instance across all resources of this type.
+    private async artifactExists(args: Inputs): Promise<boolean> {
+        const exists = await isFolderPresent(args.bucketName, args.bucketPath);
+        console.log(`${this.describe(args)}: ${exists ? 'Already exists' : 'Does not exist'}`);
+        return exists;
     }
 
     private async buildAndDeploy(args: Inputs) {

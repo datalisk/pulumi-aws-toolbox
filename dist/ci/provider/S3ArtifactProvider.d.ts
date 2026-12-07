@@ -1,12 +1,12 @@
 import * as pulumi from "@pulumi/pulumi";
 export declare class S3ArtifactProvider implements pulumi.dynamic.ResourceProvider<Inputs, Outputs> {
-    private artifactExists;
-    check(_: Inputs, news: Inputs): Promise<{}>;
-    diff(_id: string, _olds: Outputs, _news: Inputs): Promise<pulumi.dynamic.DiffResult>;
+    check(_olds: Inputs, _news: Inputs): Promise<{}>;
+    diff(_id: string, _olds: Outputs, news: Inputs): Promise<pulumi.dynamic.DiffResult>;
     create(args: Inputs): Promise<{
         id: string;
         outs: Outputs;
     }>;
+    private artifactExists;
     private buildAndDeploy;
     private describe;
 }
