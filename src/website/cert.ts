@@ -2,7 +2,7 @@ import * as aws from "@pulumi/aws";
 import * as pulumi from "@pulumi/pulumi";
 
 /**
- * Creates an ACM certificate (ECDSA P-256) and validates it via DNS records in the given hosted zone.
+ * Creates an ACM certificate (ECDSA P-384) and validates it via DNS records in the given hosted zone.
  *
  * A wildcard domain and its base domain (`*.example.com` and `example.com`) share the same validation record.
  * Listing both creates two record resources for the same DNS record; removing one of them later deletes the record.
@@ -14,7 +14,7 @@ export function createCertificate(args: CreateCertificateArgs): aws.acm.Certific
         domainName: args.domain,
         subjectAlternativeNames: sans,
         validationMethod: "DNS",
-        keyAlgorithm: "EC_prime256v1",
+        keyAlgorithm: "EC_secp384r1",
     });
 
     // The order of domainValidationOptions is not guaranteed, so each domain looks up its own option.
