@@ -1,3 +1,10 @@
+## [3.4.1](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.4.0...v3.4.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* switch certifactes from ECDSA P-256 to P-384 ([e4f36d7](https://github.com/datalisk/pulumi-aws-toolbox/commit/e4f36d71609c5514ad524f1b76d4ddceef0593a5))
+
 # [3.4.0](https://github.com/datalisk/pulumi-aws-toolbox/compare/v3.3.2...v3.4.0) (2026-12-07)
 
 
